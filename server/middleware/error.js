@@ -6,6 +6,8 @@ class ErrorHandler extends Error{
 }
 
 export const errorMiddleware = (err, req, res, next) => {
+ 
+
   err.message = err.message || "Internal Server Error";
   err.statusCode = err.statusCode || 500
     
@@ -13,7 +15,7 @@ export const errorMiddleware = (err, req, res, next) => {
         const message = `Duplicate ${Object.keys(err.keyValue)} Entered`;
         err = new ErrorHandler(message, 400);
     }
-    if(err.name === "jsonwebTokenError"){
+    if(err.name === "JsonWebTokenError"){
         const message = `Json web Token is Invalid. Try Again!`;
         err = new ErrorHandler(message, 400);
     }

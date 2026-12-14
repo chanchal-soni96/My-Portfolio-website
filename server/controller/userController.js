@@ -4,7 +4,8 @@ import {User} from "../models/userSchema.js"
 import { generateToken } from "../utils/jwtToken.js";
 import ErrorHandler from "../middleware/error.js";
 import dotenv from "dotenv"
-import { Message } from "../models/messageSchema.js";
+import { sendEmail } from "../utils/sendEmail.js";
+import crypto from "crypto"
 
 dotenv.config({path: "./config/config.env"})
 
@@ -108,7 +109,9 @@ export const getUser = catchAsyncErrors(async(req, res, next) =>{
     });
 });
 
-export const updateProfile = catchAsyncErrors(async (req, res, next) =>{
+export const updateProfile = catchAsyncErrors(async(req, res, next) =>{
+    
+
     const newUserdata = {
         fullName: req.body.fullName,
         email: req.body.email,
@@ -156,6 +159,7 @@ const user = await User.findByIdAndUpdate(req.user.id, newUserdata, {
     useFindAndModify: false,
 
     });
+
     res.status(200).json({
         success: true,
         message: "Profile Updated!",
@@ -187,4 +191,69 @@ export const updatePassword = catchAsyncErrors(async(req, res, next) =>{
         success: true,
         message: "Password Updated!"
     });
+}); 
+
+export const getUserForPortfolio = catchAsyncErrors(async(req, res, next) => {
+    const id = "6afc722d2c99859f995e01c2";
+    const user = await User.findById(id);
+    res.status(200).json({
+        success: true,
+        user,
+    });
 });
+
+export const forgotPassword = catchAsyncErrors(async(req, res, next) => {
+    const user = await User.findOne({email: req.body.email});
+    if(!user){
+        return next(new ErrorHandler("User not found!", 404));
+    }
+    const resetToken = user.getResetPasswordToken();
+    await user.save({ validateBeforeSave: false });
+    const resetPasswordUrl = `${process.env.DASHBOARD_URL}/password/reset/${resetToken}`;
+    const message = `Your Reset Password Token id:- \n\n ${resetPasswordUrl} \n\n If you've not request for this please ignore it.`;
+    
+    try {
+        await sendEmail({
+            email: user.email,
+            subject: "Personal Portfolio Dashboard Recovery Password",
+            message,
+        });
+        res.status(200).json({
+            success: true,
+            message: `Email send to ${user.email} successfully!`,
+
+        });
+
+    } catch(error){
+      user.resetPasswordExpire = undefined;
+      user.resetPasswordToken = undefined;
+      await user.save();
+      return next(new ErrorHandler(error.message, 500));
+
+    }
+}); 
+
+export const resetPassword = catchAsyncErrors(async(req, res, next) => {
+    const { token } = req.params;
+    const resetPasswordToken = crypto.createHash("sha256").update(token).digest("hex");
+    const user = await User.findOne({
+        resetPasswordToken,
+        resetPasswordExpire: { $gt: Date.now() },
+    });
+    if(!user){
+        return next(
+            new ErrorHandler(
+                "Reset password token is invalid or has been expired",
+                400
+            )
+        );
+    }
+    if(req.body.password !== req.body.confirmPassword){
+        return next(new ErrorHandler("Pass & Confirm Password do not Match."));
+    }
+    user.password = req.body.password;
+    user.resetPasswordExpire = undefined;
+    user.resetPasswordToken = undefined;
+    await user.save();
+    generateToken(user, "Reset Password Successfully!", 200, res);
+}); 

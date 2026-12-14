@@ -7,6 +7,7 @@ import dbConnection from "./database/dbConnection.js";
 import {errorMiddleware} from "./middleware/error.js"
 import messageRoutes from "./router/messageRoutes.js"
 import userRoutes from "./router/userRoutes.js"
+import timelineRouter from "./router/timelineRoutes.js";
 
 const app = express();
 dotenv.config({path: "./config/config.env"})
@@ -30,6 +31,7 @@ app.use(
 );
 app.use("/api/v1/message", messageRoutes);
 app.use("/api/v1/user", userRoutes);
+app.use("/api/v1/timeline", timelineRouter);
 
 dbConnection()
 app.use(errorMiddleware)
