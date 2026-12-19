@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 
 const softwareApplicationSchema = new mongoose.Schema({
     name: String,
-    svg: {
+    svg:{
         public_id: {
             type: String,
             required: true,
