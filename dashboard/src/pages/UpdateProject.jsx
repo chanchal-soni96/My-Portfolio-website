@@ -49,7 +49,7 @@ const UpdateProject = () => {
   useEffect(() => {
     const getProject = async () => {
       await axios
-        .get(`https://portfolio-server-6e7i.onrender.com/api/v1/project/get/${id}`, {
+        .get(`http://localhost:4000/api/v1/project/get/${id}`, {
           withCredentials: true,
         })
         .then((res) => {
