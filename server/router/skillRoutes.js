@@ -1,11 +1,6 @@
 import express from "express";
-import { 
-    addNewSkill,
-    deleteSkill,
-    updateSkill,
-    getAllSkills,
-} from "../controller/skillController.js";
-import { isAuthenticated } from "../middleware/auth.js";
+import { addNewSkill, deleteSkill, updateSkill, getAllSkills } from "../controller/skillController.js";
+import { isAuthenticated } from "../middlewares/auth.js";
 
 const router = express.Router();
 
