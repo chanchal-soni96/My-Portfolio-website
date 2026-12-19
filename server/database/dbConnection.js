@@ -1,5 +1,4 @@
 import mongoose from "mongoose";
-import { error, log } from "node:console";
 
 const dbConnection = () =>{
     mongoose.connect(process.env.MONGO_URI,{
