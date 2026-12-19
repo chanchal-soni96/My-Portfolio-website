@@ -1,24 +1,36 @@
-import { catchAsyncErrors } from "../middleware/catchAsyncErrors.js";
-import ErrorHandler from "../middleware/error.js";
-import { Timeline } from "../models/timelineSchema.js";
+import { catchAsyncErrors } from "../middlewares/catchAsyncErrors.js";
+import ErrorHandler from "../middlewares/error.js";
+import {Timeline} from '../models/timelineSchema.js';
 
 export const postTimeline = catchAsyncErrors(async (req, res, next) => {
-  const { title, description, from, to } = req.body;
+  const { title, description, from, to } = req.body || {};
+
+  if (!title || !description || !from) {
+    return next(
+      new ErrorHandler("Please provide all required fields.", 400)
+    );
+  }
+
   const newTimeline = await Timeline.create({
     title,
     description,
-    timeline: { from, to },
+    timeline: {
+      from,
+      to: to || "",
+    },
   });
-  res.status(200).json({
+
+  res.status(201).json({
     success: true,
     message: "Timeline Added",
     newTimeline,
   });
 });
-export const deleteTimeline = catchAsyncErrors(async (req, res, next) => {
-    const { id } = req.params;
+
+export const deleteTimeline = catchAsyncErrors(async(req, res, next) => {
+    const {id} = req.params;
     const timeline = await Timeline.findById(id);
-    if(!timeline){
+    if(!timeline) {
         return next(new ErrorHandler("Timeline not found!", 404));
     }
     await timeline.deleteOne();
@@ -27,7 +39,8 @@ export const deleteTimeline = catchAsyncErrors(async (req, res, next) => {
         message: "Timeline Deleted!",
     });
 });
-export const getAllTimelines = catchAsyncErrors(async (req, res, next) => {
+
+export const getAllTimelines = catchAsyncErrors(async(req, res, next) => {
     const timelines = await Timeline.find();
     res.status(200).json({
         success: true,
