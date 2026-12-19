@@ -1,9 +1,9 @@
-import mongoose from "mongoose";
+import mongoose from 'mongoose';
 
 const skillSchema = new mongoose.Schema({
     title: String,
     proficiency: String,
-    svg: {
+    svg:{
         public_id: {
             type: String,
             required: true,
