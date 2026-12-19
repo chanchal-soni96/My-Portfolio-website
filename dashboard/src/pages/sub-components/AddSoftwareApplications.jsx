@@ -136,7 +136,7 @@ const AddSoftwareApplications = () => {
                 Add Software Application
               </Button>
             ) : (
-              <SpecialLoadingButton content={"Adding New Skill"} />
+              <SpecialLoadingButton content={"Adding New Software Application"} />
             )}
           </div>
         </form>
