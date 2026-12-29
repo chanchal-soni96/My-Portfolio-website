@@ -17,7 +17,7 @@ const Footer = () => {
     const getMyProfile = async () => {
       try {
         const { data } = await axios.get(
-          "https://portfolio-server-6e7i.onrender.com/api/v1/user/me/portfolio",
+          "http://localhost:4000/api/v1/user/me/portfolio",
           { withCredentials: true }
         );
 
@@ -155,7 +155,7 @@ const Footer = () => {
           playsInline
           preload="auto"
         >
-          <source src="/yash-animation.mp4" type="video/mp4" />
+          <source src="/chanchal-animation.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
 

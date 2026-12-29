@@ -11,7 +11,7 @@ const HomeNavbar = () => {
   useEffect(() => {
     const getMyProfile = async () => {
       const { data } = await axios.get(
-        "https://portfolio-server-6e7i.onrender.com/api/v1/user/me/portfolio",
+        "http://localhost:4000/api/v1/user/me/portfolio",
         { withCredentials: true },
       );
       setUser(data.user);
@@ -33,7 +33,7 @@ const HomeNavbar = () => {
     const fetchUser = async () => {
       try {
         const { data } = await axios.get(
-          `https://portfolio-server-6e7i.onrender.com/api/v1/user/me/portfolio`
+          `http://localhost:4000/api/v1/user/me/portfolio`
         );
 
         if (data.success && data.user?.fullName) {

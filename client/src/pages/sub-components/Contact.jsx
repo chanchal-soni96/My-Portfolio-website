@@ -22,7 +22,7 @@ const Contact = () => {
   useEffect(() => {
     const getMyProfile = async () => {
       const { data } = await axios.get(
-        "https://portfolio-server-6e7i.onrender.com/api/v1/user/me/portfolio",
+        "http://localhost:4000/api/v1/user/me/portfolio",
         { withCredentials: true },
       );
       setUser(data.user);
@@ -63,7 +63,7 @@ const Contact = () => {
       setLoading(true);
 
       const { data } = await axios.post(
-        "https://portfolio-server-6e7i.onrender.com/api/v1/message/send",
+        "http://localhost:4000/api/v1/message/send",
         formData,
         {
           withCredentials: true,
