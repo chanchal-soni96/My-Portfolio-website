@@ -8,7 +8,7 @@ const AskAI = () => {
     {
       role: "assistant",
       content:
-        "Hi! I'm Yash's AI assistant. Ask me anything about his skills, projects, education, or experience.",
+        "Hi! I'm Chanchal's AI assistant. Ask me anything about his skills, projects, education, or experience.",
     },
   ]);
   const [loading, setLoading] = useState(false);
@@ -96,7 +96,7 @@ const AskAI = () => {
 
               <p className="mt-1 flex items-center gap-2 text-xs text-gray-400">
                 <span className="h-2 w-2 rounded-full bg-green-500"></span>
-                Yash's Portfolio Assistant
+                Chanchal's Portfolio Assistant
               </p>
             </div>
 
@@ -146,7 +146,7 @@ const AskAI = () => {
               type="text"
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
-              placeholder="Ask something about Yash..."
+              placeholder="Ask something about Chanchal..."
               disabled={loading}
               className="min-w-0 flex-1 rounded-xl border border-white/10 bg-[#252525] px-4 py-3 text-sm text-white outline-none placeholder:text-gray-500 focus:border-white/30"
             />

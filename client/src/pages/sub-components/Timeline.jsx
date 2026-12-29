@@ -12,7 +12,7 @@ const Timeline = () => {
     const getMyTimeline = async () => {
       try {
         const { data } = await axios.get(
-          "https://portfolio-server-6e7i.onrender.com/api/v1/timeline/getall",
+          "http://localhost:4000/api/v1/timeline/getall",
           { withCredentials: true }
         );
 
